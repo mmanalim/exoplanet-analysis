@@ -179,7 +179,7 @@ To prevent data leakage, we trained and evaluated our models on the **2,796 plan
 ## 7. Unsupervised Demographic Clustering
 
 ### 7.1 Multi-Sample Clustering Analysis & Honest Assessment
-To evaluate data-driven planetary populations without imposing pre-conceived astronomical taxonomies, we performed unsupervised **$K$-Means** and **Gaussian Mixture Models (GMM)** across two distinct data subsets:
+To evaluate data-driven planetary populations without imposing pre-conceived astronomical taxonomies, we performed unsupervised **$K$-Means** clustering across two distinct data subsets:
 
 1. **Subsample A (Measured-Mass Subset, $N=2,904$)**: Exoplanets with empirical mass measurements, evaluated in the 4-dimensional standardized feature space ($\\log R_p, \\log M_p, \\log P, \\log S$).
 2. **Subsample B (Full Photometric Catalog, $N=5,756$)**: All cataloged planets with complete orbital and stellar parameters ($\\log R_p, \\log P, \\log S$), avoiding mass-selection attrition.
@@ -245,8 +245,6 @@ All figures referenced in this analysis have been generated, verified, and saved
 * [06_ml_model_comparison.png](figures/06_ml_model_comparison.png) — Regression benchmark ($R^2$, RMSE, MAE), parity plot, and residual distribution.
 * [06_ml_feature_importance.png](figures/06_ml_feature_importance.png) — Random Forest MDI (MSE reduction) and test set permutation importance.
 * [07_clustering_honest_assessment.png](figures/07_clustering_honest_assessment.png) — Comparative evaluation of clustering on measured-mass ($k=3$) vs. full catalog ($k=2$) exoplanet samples.
-* [07_clustering_elbow_and_silhouette.png](figures/07_clustering_elbow_and_silhouette.png) — Exploratory elbow method, Silhouette score, and GMM BIC/AIC curves (heuristic $k=4$ baseline).
-* [07_clustering_demographics.png](figures/07_clustering_demographics.png) — Exploratory PCA 2D projection, physical Mass-Radius, Period-Radius, and Density-Radius clusters (heuristic $k=4$ baseline).
 * [08_missingno_diagnostics.png](figures/08_missingno_diagnostics.png) — `missingno` bar, matrix, heatmap and dendrogram.
 * [09_imputation_comparison.png](figures/09_imputation_comparison.png) — Deletion / mean / median / KNN / MICE comparison and masked-value recovery error.
 * [10_transformation_comparison.png](figures/10_transformation_comparison.png) — Raw vs. log₁₀ vs. Yeo-Johnson distributions.
@@ -309,7 +307,7 @@ This section adds further diagnostics to sections 1–9 (which are unchanged). C
   <img src="figures/16_discovery_time_series_diagnostics.png" alt="Discovery Time Series Diagnostics" width="800"/>
 </p>
 
-### 10.4 Model building & evaluation — Notebook 03 §6.2b–§7.3
+### 10.4 Model building & evaluation — Notebook 03 §6.2b–§7.4
 * **What is predicted:** the regression target is planet mass, log₁₀(M_p), from radius, orbital period / semi-major axis, insolation and host-star properties (§6.1).
 * **Baseline → Linear Regression → Decision Tree → Random Forest:** baseline R² ≈ 0 (RMSE 1.01 dex); fully grown tree train R² 1.00 vs. test 0.73 (overfitting), tuned tree (`GridSearchCV`) test R² 0.84; Random Forest 0.87 and HistGradientBoosting 0.88 remain best.
 * **Feature selection (filter / wrapper / embedded):** `log_pl_rade` and `log_pl_orbsmax` are chosen by all five selectors. `log_pl_orbper` and `log_pl_orbsmax` are almost collinear (r = 0.996, VIF ≈ 1,160 — Kepler's third law), but removing one leaves the Random Forest CV R² unchanged (0.860).

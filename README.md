@@ -64,7 +64,7 @@ Trained strictly on **2,796 empirical dynamical mass measurements** (preventing 
 </p>
 
 ### 4. Unsupervised Clustering & Demographic Analysis
-Unsupervised $K$-Means and GMM clustering was systematically evaluated across two distinct regimes:
+Unsupervised $K$-Means clustering was systematically evaluated across two distinct regimes:
 * **Measured-Mass Subsample ($N=2,904$)**: Silhouette analysis identifies $k=3$ as optimal ($s=0.497$), cleanly resolving **Sub-Neptunes / Neptunes** ($N=1,168$), **Distant Cold Gas Giants** ($N=742$), and **Irradiated Hot Jupiters** ($N=994$). *Note: small rocky planets lack sufficient dynamical mass measurements in the archive to emerge as an isolated cluster.*
 * **Full Photometric Catalog ($N=5,756$)**: Clustering on 3 complete parameters ($R_p, P, S$) identifies $k=2$ as optimal ($s=0.496$), capturing the overarching cosmic bifurcation into **Small Volatile Worlds** ($N=4,693$) and **Gas Giants** ($N=1,063$).
 
